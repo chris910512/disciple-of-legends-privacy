@@ -21,10 +21,10 @@ a { color: #0969da; }
 <nav><a href="#한국어">한국어</a> | <a href="#english">English</a> | <a href="#español">Español</a></nav>
 <section lang="ko">
 <h2 id="한국어">한국어</h2>
-<p>시행일: 2026-12-30</p>
+<p>시행일: 2026-12-31</p>
 <p>Paloma Pixel(개발자 박성민, 이하 '개발자')은 안드로이드 게임 '전설의 제자'(Disciple of Legends, 패키지 이름 com.discipleoflegends.game, 이하 '앱')를 만들고 운영합니다. 이 개인정보처리방침은 앱이 이용자의 정보를 어떻게 다루는지 알려 드립니다.</p>
 <h3>1. 수집하는 정보</h3>
-<p>앱에는 회원 가입, 로그인, 광고, 앱 내 결제가 없습니다. 개발자가 받는 정보는 이용자가 동의한 경우의 이용 통계(2항)와 이용자가 직접 보낸 메일(4항)뿐입니다. 동의하지 않아도 게임의 모든 기능을 쓸 수 있습니다.</p>
+<p>앱에는 회원 가입, 로그인, 광고, 앱 내 결제가 없습니다. 개발자가 받는 정보는 이용자가 동의한 경우의 이용 통계(2항), 이용자가 명예의 전당에 올린 회차 기록과 신고(2-1항), 이용자가 직접 보낸 메일(4항)뿐입니다. 어느 것도 하지 않아도 게임을 처음부터 끝까지 할 수 있습니다.</p>
 <h3>2. 이용 통계 (동의한 경우만)</h3>
 <p>앱은 처음 실행할 때 이용 통계를 보낼지 묻습니다. 동의하면 앱은 Google 애널리틱스(Google Analytics for Firebase)로 아래 정보를 보냅니다. 개발자는 이 정보를 게임의 난이도와 흐름을 고치고 오류를 찾는 데만 씁니다.</p>
 <ul>
@@ -36,8 +36,16 @@ a { color: #0969da; }
 <p>게임 시드, 회차 번호, 행동 기록이 있으면 개발자는 그 회차를 처음부터 다시 돌려 볼 수 있고, 이를 난이도 조정과 오류 찾기에 씁니다.</p>
 <p>주인공 이름과 광고 ID는 보내지 않습니다. 앱은 광고 ID 권한을 쓰지 않고, 광고 저장과 광고 개인 맞춤 동의는 늘 꺼 둡니다. Google 애널리틱스는 IP 주소를 기록하거나 저장하지 않는다고 밝히고 있습니다.</p>
 <p>언제든 처음 화면의 '개인정보처리방침'에서 '이용 통계 보내기'를 끄면 그때부터 보내지 않습니다.</p>
+<h3>2-1. 명예의 전당 (이용자가 열거나 올린 경우만)</h3>
+<p>명예의 전당은 이용자들이 올린 회차를 서로 보는 화면입니다. 이용자가 '전당 열기'나 '동의하고 올리기'를 누르기 전에는 이 기능으로 어떤 정보도 보내지 않습니다.</p>
+<ul>
+<li>전당에 연결할 때: 목록을 받거나 기록을 올리고 내리려고 Google의 Cloud Firestore에 연결합니다. 정식 앱의 요청만 받으려고 Firebase App Check와 Google Play Integrity가 앱과 기기를 확인하는 값, 앱 정보, 기기에 로그인한 계정의 이 앱 라이선스 상태를 처리합니다. 앱은 이용자를 구별하는 번호를 보내지 않으며, 개발자는 계정의 이름이나 메일 주소를 받지 않습니다.</li>
+<li>회차를 올릴 때: 만 14세 이상인 이용자가 동의하고 올리면 그 회차의 기록(게임 시드, 회차 시작 설정, 계절마다 고른 행동들), 게임 규칙 번호, 게임의 낱말 목록으로 만든 이름(직접 쓰지 않음), 올린 때, 내릴 때 맞춰 보는 확인 값을 저장합니다. 주인공과 옛 제자의 이름은 올리지 않습니다.</li>
+<li>신고할 때: 신고된 기록을 가리키는 값과 신고한 때만 저장하고, 누가 신고했는지는 저장하지 않습니다.</li>
+</ul>
+<p>올린 기록은 앱을 쓰는 모든 이용자에게 보입니다. 개발자는 이 기록을 전당에 보이고, 다른 이용자가 같은 시작으로 길러 보거나 비무첩에서 상대로 만나게 하고, 조작된 기록을 가려내는 데만 씁니다. 이용 통계에도 동의했다면 두 곳에 같은 회차의 시드와 행동이 있어 서로 맞춰 볼 수 있지만, 개발자는 이용자를 알아내려고 맞춰 보지 않습니다.</p>
 <h3>3. 기기 안에만 저장하는 정보</h3>
-<p>이어서 플레이할 수 있도록 앱은 아래 정보를 이용자 기기의 앱 저장 공간에 저장합니다. 이용 통계에 동의한 경우 2항의 항목(회차 설정과 행동 기록 등, 주인공 이름은 빼고)을 보내는 것과 4항처럼 이용자가 직접 공유하는 것 말고는, 이 정보는 앱을 통해 기기 밖으로 나가지 않으며 개발자는 기기에 저장된 정보를 볼 수 없습니다.</p>
+<p>이어서 플레이할 수 있도록 앱은 아래 정보를 이용자 기기의 앱 저장 공간에 저장합니다. 이용 통계에 동의한 경우 2항의 항목(회차 설정과 행동 기록 등, 주인공 이름은 빼고)을 보내는 것, 2-1항처럼 이용자가 명예의 전당을 열거나 올리거나 내리거나 신고하는 것, 4항처럼 이용자가 직접 공유하는 것 말고는, 이 정보는 앱을 통해 기기 밖으로 나가지 않으며 개발자는 기기에 저장된 정보를 볼 수 없습니다.</p>
 <ul>
 <li>진행 중인 회차의 시작 설정과 행동 기록</li>
 <li>마친 회차의 결과와 행동 기록(무사 명부)</li>
@@ -49,10 +57,12 @@ a { color: #0969da; }
 <li>게임에서 난 최근 오류 다섯 가지의 기록(난 때, 앱 버전, 보던 화면, 오류 내용과 프로그램 안 위치)과 마지막 오류가 난 회차의 시작 설정과 행동 기록. 주인공 이름은 빼고 저장하며, 30일이 지난 기록은 다음에 앱을 열 때 지움</li>
 <li>이용자가 정한 주인공 이름</li>
 <li>이용자가 고른 도장의 이름과 깃발</li>
+<li>명예의 전당에서 쓰는 값: 전당을 열었는지, 올리기에 동의했는지, 전당에서 쓰는 이름, 올린 기록의 사본과 올린 날, 내릴 때 쓰는 무작위 값, 숨긴 기록과 이름, 엔딩 제목을 가릴지, 받아 둔 목록</li>
+<li>비무첩에서 이겨 본 명예의 전당 기록을 가리키는 값</li>
 </ul>
 <p>주인공 이름에는 실명 같은 개인정보를 넣지 않기를 권합니다.</p>
 <h3>4. 이용자가 직접 복사하거나 공유하는 정보</h3>
-<p>기록 관리 화면의 '코드 복사'와 엔딩 화면, 무사 명부의 '회차 기록 복사'는 이용자가 누를 때만 글을 기기의 클립보드에 복사합니다. 코드에는 진행 중인 회차, 무사 명부, 영웅록 기록, 엔딩 앨범, 비무첩과 비무대 기록, 인연 카드 강화 단계와 카드 뽑기권, 강화권을 쓴 기록이 주인공 이름과 함께 들어 있습니다. 복사한 글을 어디에 붙여 넣을지는 이용자가 정하며, 앱은 이 글을 다른 곳으로 보내지 않습니다. 코드를 받은 사람은 그 기록을 볼 수 있습니다. '파일로 저장'은 같은 코드를 이용자가 고른 자리에 파일 하나로 저장하고, '파일에서 가져오기'는 이용자가 고른 파일만 읽습니다. 앱은 다른 파일을 보지 않습니다.</p>
+<p>기록 관리 화면의 '코드 복사'와 엔딩 화면, 무사 명부의 '회차 기록 복사'는 이용자가 누를 때만 글을 기기의 클립보드에 복사합니다. 코드에는 진행 중인 회차, 무사 명부, 영웅록 기록, 엔딩 앨범, 비무첩과 비무대 기록, 인연 카드 강화 단계와 카드 뽑기권, 강화권을 쓴 기록이 주인공 이름과 함께 들어 있습니다. 복사한 글을 어디에 붙여 넣을지는 이용자가 정하며, 앱은 이 글을 다른 곳으로 보내지 않습니다. 코드를 받은 사람은 그 기록을 볼 수 있습니다. '파일로 저장'은 같은 코드를 이용자가 고른 자리에 파일 하나로 저장하고, '파일에서 가져오기'는 이용자가 고른 파일만 읽습니다. 앱은 다른 파일을 보지 않습니다. 명예의 전당의 '전당 코드 복사'도 누를 때만 클립보드에 복사합니다. 회차를 명예의 전당에 올리는 일은 2-1항을 따릅니다.</p>
 <p>게임에 문제가 생겼을 때 나오는 안내 화면과 설정의 '오류 글'에 있는 '오류 글 복사'도 이용자가 누를 때만 글을 클립보드에 복사합니다. 글에는 3항의 오류 기록과 앱 버전, 언어, 화면 크기, 글자 크기 배율이 들어 있고 주인공 이름은 없습니다. 앱은 이 글을 저절로 보내지 않으며, 이용자가 메일에 붙여 보낼 때만 개발자가 받습니다. 설정의 '오류 글'에서 내용을 미리 보고 지울 수 있습니다.</p>
 <p>'한 장의 생애'는 마친 회차를 그림 한 장으로 만듭니다. 그림은 기기 안에서 만들어지며, 이용자가 '공유하기'를 누르고 고른 앱에만 건네집니다. 앱은 그림을 개발자나 다른 곳으로 보내지 않습니다. 주인공 이름은 이용자가 켠 경우에만 들어갑니다. 도장의 이름과 깃발을 정했다면 그림에 함께 들어갑니다. 도장의 이름은 앱이 정해 둔 낱말에서 고른 것입니다. 공유에 쓴 그림은 앱의 임시 저장 공간에 최근 두 장까지만 남고, 더 오래된 그림은 다음에 공유할 때 지워집니다.</p>
 <p>설정의 '의견 보내기'는 이용자의 메일 앱을 열고 개발자의 주소와 앱 버전이 든 제목만 채웁니다. 한 해를 넘긴 뒤나 엔딩에서 의견을 묻는 칸에 답하면 같은 메일을 열고, 고른 답 한 줄을 본문에도 채웁니다. 무엇을 쓰고 보낼지는 이용자가 정하며, 앱이 대신 보내지 않습니다. 메일을 보내면 개발자는 보낸 주소와 내용을 답장과 게임 개선에만 쓰고, 지워 달라고 하면 지웁니다. '친구에게 게임 알리기'는 게임 소개 한 줄과 스토어 주소를 이용자가 고른 앱에 건네기만 하며, 누구에게 보냈는지 앱은 알지 못합니다.</p>
@@ -60,10 +70,11 @@ a { color: #0969da; }
 <p>이용자가 기기에서 백업을 켜 두었다면 안드로이드가 앱 저장 공간의 정보를 이용자 Google 드라이브 계정의 비공개 폴더에 백업할 수 있습니다. 이 백업은 안드로이드와 Google이 이용자의 계정에서 다루며 개발자에게 보내지지 않습니다. 백업은 기기의 백업 설정에서 관리할 수 있습니다.</p>
 <h3>6. 보관 기간과 삭제</h3>
 <p>기기 안 정보는 이용자가 지울 때까지 남습니다. 다만 3항의 오류 기록은 최근 다섯 가지만 두고, 30일이 지나면 지웁니다. 앱을 삭제하거나, 안드로이드 설정의 앱 정보 화면에서 이 앱의 저장공간 데이터를 지우면 모두 지워집니다. Google 계정에 있는 백업은 Google 계정의 백업 설정에서 관리합니다.</p>
-<p>이용 통계의 개별 기록(이용자 단위와 이벤트 단위 기록)은 Google 애널리틱스에 2개월 동안 보관된 뒤 지워집니다. 그 뒤에는 여러 이용자의 기록을 합산한 통계 보고서만 남습니다. 통계에는 이름이나 연락처가 없어 개발자가 특정 이용자의 통계를 골라낼 수 없습니다.</p>
+<p>명예의 전당에 올린 기록은 서버에 있어 앱을 지워도 남습니다. 이용자가 내리거나, 개발자가 명예의 전당을 없애고 기록을 지울 때까지 보관합니다. 영웅록의 '내 전당'에서 '내리기'를 누르면 전당에 연결되는 대로 서버에서 지워지고, 그 기록에 대한 신고도 함께 지워집니다. 이미 목록을 받아 둔 다른 기기에서는 다음에 새로 받을 때 사라집니다. 앱을 지웠거나 기기를 바꿔 내릴 수 없으면 11항의 메일로 전당 코드를 보내 주세요. 코드로 올린 분인지 확인한 뒤 지웁니다. 코드가 없으면 전당에서 쓴 이름과 엔딩, 올린 날을 알려 주세요. 올린 분인지 확인하지 못하면 지우지 못할 수 있습니다. 내린 뒤에는 같은 회차가 다시 올라오지 않도록 전당 코드만 남기며, 여기에는 플레이 내용이 없습니다.</p>
+<p>이용 통계의 개별 기록(이용자 단위와 이벤트 단위 기록)은 Google 애널리틱스에 2개월 동안 보관된 뒤 지워집니다. 그 뒤에는 여러 이용자의 기록을 합산한 통계 보고서만 남습니다. 통계에는 이름이나 연락처가 없어 개발자가 특정 이용자의 통계를 골라낼 수 없습니다. 다만 같은 회차를 명예의 전당에도 올렸다면 2-1항처럼 맞춰 볼 수 있습니다.</p>
 <p>이용자가 보낸 메일은 개발자의 Gmail 메일함에 있습니다. 답장과 게임 개선에 필요한 동안만 두고, 지워 달라고 하면 지웁니다.</p>
 <h3>7. 제3자 제공, 처리 위탁, 국외 이전</h3>
-<p>개발자는 이용자의 정보를 팔거나 제3자에게 제공하지 않습니다. 이용 통계의 수집과 분석은 Google LLC의 Google 애널리틱스에 맡깁니다. 이 정보는 국외로 옮겨집니다.</p>
+<p>개발자는 이용자의 정보를 팔거나 제3자에게 제공하지 않습니다. 명예의 전당에 올린 기록은 이용자가 고른 대로 다른 이용자에게 보입니다. 이용 통계의 수집과 분석은 Google LLC의 Google 애널리틱스에 맡깁니다. 이 정보는 국외로 옮겨집니다.</p>
 <ul>
 <li>받는 자: Google LLC</li>
 <li>옮겨지는 곳: Google이 운영하는 국외 서버</li>
@@ -73,11 +84,21 @@ a { color: #0969da; }
 <li>보관 기간: 6항과 같음</li>
 <li>거부 방법: 동의하지 않거나 '이용 통계 보내기'를 끄면 옮기지 않으며, 게임 이용에는 제한이 없음</li>
 </ul>
+<p>명예의 전당의 저장과 앱 확인도 Google LLC에 맡깁니다.</p>
+<ul>
+<li>받는 자: Google LLC(Cloud Firestore, Firebase App Check, Google Play Integrity)</li>
+<li>두는 곳과 옮겨지는 곳: 올린 기록과 신고는 대한민국 서울의 Google 데이터 센터. 앱을 확인하는 값은 Google이 시설을 둔 나라의 서버(미국일 수 있음)</li>
+<li>때와 방법: 전당을 열거나 올리거나 내리거나 신고할 때 네트워크로 암호화해 보냄</li>
+<li>정보와 목적: 2-1항의 정보, 기록 보이기와 게임 안에서 함께 쓰기, 조작된 기록 막기</li>
+<li>보관 기간: 올린 기록은 6항과 같음. 앱을 확인하는 값은 Google이 정한 기간</li>
+<li>거부 방법: 전당을 열지 않고 올리지 않으면 옮기지 않으며, 게임 이용에는 제한이 없음</li>
+</ul>
 <p>이용자가 보낸 메일은 Google의 메일 서비스인 Gmail로 받습니다.</p>
 <p>Google이 처리하는 정보에는 Google 개인정보처리방침(<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>)도 적용됩니다.</p>
 <h3>8. 어린이의 개인정보</h3>
 <p>앱은 13세 미만 어린이를 대상으로 하지 않습니다. 이용 통계는 동의한 경우에만 보내며, 통계에는 이름이나 연락처가 없습니다.</p>
-<p>법이 요구하는 지역(미국의 일부 주 등)에서는 앱을 켤 때 앱이 Google Play에서 이용자의 나이 구간, 나이 확인을 마쳤는지, 보호자의 승인 상태를 받아 기기 안에서만 확인합니다. 13세 미만이거나 나이 확인을 아직 마치지 않았으면 이용 통계를 묻지 않고 꺼 둡니다. 앱은 이 정보를 저장하지 않으며, 개발자나 다른 곳으로 보내지 않습니다. 13세 미만이면 이용 통계를 보내지 않는다는 설정만 기기에 남습니다. 그 밖의 지역에서는 나이 구간을 받지 않습니다.</p>
+<p>법이 요구하는 지역(미국의 일부 주 등)에서는 앱을 켤 때 앱이 Google Play에서 이용자의 나이 구간, 나이 확인을 마쳤는지, 보호자의 승인 상태를 받아 기기 안에서만 확인합니다. 13세 미만이거나 나이 확인을 아직 마치지 않았으면 이용 통계를 묻지 않고 꺼 둡니다. 13세 미만이거나, 나이 확인을 마치지 않았거나, 보호자의 승인을 기다리거나 받지 못했으면 명예의 전당도 보이지 않습니다. 앱은 이 정보를 저장하지 않으며, 개발자나 다른 곳으로 보내지 않습니다. 13세 미만이면 이용 통계를 보내지 않는다는 설정만 기기에 남습니다. 그 밖의 지역에서는 나이 구간을 받지 않습니다.</p>
+<p>명예의 전당에는 만 14세 이상만 올릴 수 있습니다. 올린 기록에는 이용자의 이름이나 연락처가 없습니다.</p>
 <h3>9. Google Play</h3>
 <p>앱은 Google Play에서 내려받습니다. Google Play를 이용하거나 앱을 설치할 때 Google이 처리하는 정보에는 Google 개인정보처리방침(<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>)이 적용됩니다.</p>
 <h3>10. 방침 변경</h3>
@@ -91,10 +112,10 @@ a { color: #0969da; }
 </section>
 <section lang="en">
 <h2 id="english">English</h2>
-<p>Effective date: 2026-12-30</p>
+<p>Effective date: 2026-12-31</p>
 <p>Paloma Pixel (developer Sungmin Park, 박성민, "we") makes and runs the Android game Disciple of Legends (Korean title 전설의 제자, package name com.discipleoflegends.game, "the app"). This privacy policy explains how the app handles your information.</p>
 <h3>1. Information we collect</h3>
-<p>The app has no sign-up, login, ads, or in-app purchases. The only information we receive is usage statistics, if you agree (section 2), and any email you send us yourself (section 4). Every part of the game works whether or not you agree.</p>
+<p>The app has no sign-up, login, ads, or in-app purchases. The only information we receive is usage statistics, if you agree (section 2), run records and reports you send to the Hall of Fame (section 2-1), and any email you send us yourself (section 4). You can play the whole game without doing any of these.</p>
 <h3>2. Usage statistics (only if you agree)</h3>
 <p>The first time you open the app, it asks whether to send usage statistics. If you agree, the app sends the following to Google Analytics (Google Analytics for Firebase). We use it only to tune the game's difficulty and flow and to find bugs.</p>
 <ul>
@@ -106,8 +127,16 @@ a { color: #0969da; }
 <p>With the game seed, run number, and actions, we can replay a run from the start, and we use this to tune difficulty and find bugs.</p>
 <p>Hero names and the advertising ID are never sent. The app does not use the advertising ID permission, and ad storage and ad personalization consent are always off. Google states that Google Analytics does not log or store IP addresses.</p>
 <p>You can stop sending at any time by turning off "Send usage statistics" under "Privacy policy" on the title screen.</p>
+<h3>2-1. Hall of Fame (only if you open it or add to it)</h3>
+<p>The Hall of Fame shows runs that players have added for each other. Until you tap "Open the hall" or "Agree and add", this feature sends nothing.</p>
+<ul>
+<li>When the app connects to the hall: to get the list, or to add or remove a record, the app connects to Google's Cloud Firestore. So that only the genuine app is answered, Firebase App Check and Google Play Integrity process values that verify the app and the device, app information, and the Google Play license status of this app for the accounts signed in on the device. The app does not send any number that identifies you, and we do not receive the names or email addresses of those accounts.</li>
+<li>When you add a run: if you are 14 or older, agree, and add a run, we store that run's record (game seed, run setup, and the actions chosen each season), the game's rules number, a name made from the game's word lists (never typed), the time it was added, and a check value used when you remove it. The names of your hero and former disciple are never added.</li>
+<li>When you report a record: we store only a value that points to the record and the time, not who reported it.</li>
+</ul>
+<p>Records you add are visible to everyone who uses the app. We use them only to show them in the hall, to let other players start from the same beginning or meet them as opponents in the Book of Bouts, and to find faked records. If you also agreed to usage statistics, both hold the seed and actions of the same run and could be matched, but we do not match them to find out who you are.</p>
 <h3>3. Information stored only on your device</h3>
-<p>So that you can continue playing, the app stores the following in its own storage on your device. Apart from the items in section 2 that are sent if you agree to usage statistics (run setup and actions, never the hero name) and what you choose to share as described in section 4, this information does not leave your device through the app, and we cannot see what is stored on your device.</p>
+<p>So that you can continue playing, the app stores the following in its own storage on your device. Apart from the items in section 2 that are sent if you agree to usage statistics (run setup and actions, never the hero name), opening, adding to, removing from, or reporting in the Hall of Fame as described in section 2-1, and what you choose to share as described in section 4, this information does not leave your device through the app, and we cannot see what is stored on your device.</p>
 <ul>
 <li>The setup and action log of the run in progress</li>
 <li>Results and action logs of finished runs (Warrior Roster)</li>
@@ -119,10 +148,12 @@ a { color: #0969da; }
 <li>Notes on the last five errors in the game (when, app version, the screen you were on, what the error was and where in the program it happened), with the setup and action log of the run in which the latest one happened. They are stored without hero names, and notes older than 30 days are deleted the next time you open the app</li>
 <li>The hero name you choose</li>
 <li>The dojo name and banner you chose</li>
+<li>Values for the Hall of Fame: whether you opened it, whether you agreed to add runs, the name you use in the hall, copies of the records you added and the day, a random value used to remove them, the records and names you hid, whether ending titles are hidden, and the last list received</li>
+<li>Codes that point to the Hall of Fame records you have beaten in the Book of Bouts</li>
 </ul>
 <p>Please do not use your real name or other personal information as a hero name.</p>
 <h3>4. Information you copy or share yourself</h3>
-<p>"Copy code" on the Records screen and "Copy run log" on the ending screen and in the Warrior Roster copy text to your device's clipboard only when you tap them. The code contains the run in progress, the Warrior Roster, Hero Chronicle records, the Ending Album, Book of Bouts and Arena records, and bond card upgrade levels, draw tickets and the upgrade tickets used, including hero names. You decide where to paste the text, and the app does not send it anywhere. Anyone you give the code to can see those records. "Save to a file" keeps the same code as one file in the place you choose, and "Import from a file" reads only the file you pick. The app does not look at your other files.</p>
+<p>"Copy code" on the Records screen and "Copy run log" on the ending screen and in the Warrior Roster copy text to your device's clipboard only when you tap them. The code contains the run in progress, the Warrior Roster, Hero Chronicle records, the Ending Album, Book of Bouts and Arena records, and bond card upgrade levels, draw tickets and the upgrade tickets used, including hero names. You decide where to paste the text, and the app does not send it anywhere. Anyone you give the code to can see those records. "Save to a file" keeps the same code as one file in the place you choose, and "Import from a file" reads only the file you pick. The app does not look at your other files. "Copy hall code" in the Hall of Fame also copies text only when you tap it. Adding a run to the Hall of Fame is covered by section 2-1.</p>
 <p>"Copy error report", on the page that appears when something goes wrong in the game and under "Error report" in the settings, also copies text to the clipboard only when you tap it. The text contains the error notes described in section 3 and the app version, language, screen size, and text size, and no hero names. The app never sends it by itself; we receive it only if you paste it into an email to us. Under "Error report" in the settings you can read it first and delete it.</p>
 <p>"A Life on One Page" turns a finished run into a picture. The picture is made on your device and is handed only to the app you pick after you tap "Share". The app does not send it to us or anywhere else. The hero's name is included only if you turn it on. If you chose a dojo name and banner, they appear in the picture too. The name is put together from words the app provides. At most the two latest shared pictures stay in the app's temporary storage; older ones are deleted the next time you share.</p>
 <p>"Send feedback" in the settings opens your mail app with only our address and a subject containing the app version filled in. If you answer the box that asks for your opinion after a year of play or at an ending, the app opens the same kind of email and also writes the one-line answer you picked in its body. You decide what to write and whether to send it; the app sends nothing for you. If you email us, we use your address and message only to reply and to improve the game, and we delete them if you ask. "Tell a friend" only hands one line about the game and its store address to the app you pick; the app does not know who you send it to.</p>
@@ -130,10 +161,11 @@ a { color: #0969da; }
 <p>If you have turned on backup on your device, Android may back up the app's stored information to a private folder in your Google Drive account. Android and Google handle this backup in your account, and it is not sent to us. You can manage it in your device's backup settings.</p>
 <h3>6. Retention and deletion</h3>
 <p>Information on your device stays until you delete it, except the error notes in section 3, which keep only the latest five and are deleted after 30 days. Uninstalling the app, or clearing the app's storage from its app info screen in Android settings, deletes all of it. Backups in your Google account are managed in your Google account's backup settings.</p>
-<p>Individual usage statistics records (user-level and event-level data) are kept in Google Analytics for 2 months and then deleted. After that, only aggregated reports that combine the records of many users remain. The statistics contain no name or contact details, so we cannot pick out the statistics of a particular person.</p>
+<p>Records you add to the Hall of Fame are on a server and stay there even if you uninstall the app. We keep them until you remove them, or until we end the hall and delete its records. When you tap "Remove" under "Mine" in the Hall of Fame, the record and any report about it are deleted from the server as soon as the hall can be reached, and the record disappears from other devices the next time they get a new list. If you can no longer remove it because you uninstalled the app or changed devices, email us (section 11) the hall code. We use it to check that the record is yours and then delete it. Without the code, tell us the name used in the hall, the ending and the day you added it. If we cannot confirm that it is yours, we may not be able to delete it. After a removal we keep only the hall code, so that the same run cannot be added again. It contains nothing about how you played.</p>
+<p>Individual usage statistics records (user-level and event-level data) are kept in Google Analytics for 2 months and then deleted. After that, only aggregated reports that combine the records of many users remain. The statistics contain no name or contact details, so we cannot pick out the statistics of a particular person. If you also added the same run to the Hall of Fame, the two could be matched as described in section 2-1.</p>
 <p>Emails you send us are kept in our Gmail mailbox. We keep them only as long as we need them to reply and to improve the game, and we delete them if you ask.</p>
 <h3>7. Sharing, processing, and transfers abroad</h3>
-<p>We do not sell your information or give it to third parties. We have Google LLC's Google Analytics collect and analyze usage statistics for us, and this information is transferred outside your country.</p>
+<p>We do not sell your information or give it to third parties. Records you add to the Hall of Fame are shown to other players, as you choose when you add them. We have Google LLC's Google Analytics collect and analyze usage statistics for us, and this information is transferred outside your country.</p>
 <ul>
 <li>Recipient: Google LLC</li>
 <li>Destination: servers run by Google outside your country</li>
@@ -143,11 +175,21 @@ a { color: #0969da; }
 <li>Retention: as in section 6</li>
 <li>How to refuse: if you do not agree, or turn off "Send usage statistics", nothing is transferred, and the game stays fully playable</li>
 </ul>
+<p>We also have Google LLC store the Hall of Fame and verify the app for us.</p>
+<ul>
+<li>Recipient: Google LLC (Cloud Firestore, Firebase App Check, Google Play Integrity)</li>
+<li>Destination: added records and reports are kept in Google's data center in Seoul, South Korea. Values that verify the app may be processed on servers in any country where Google has facilities, which may be the United States</li>
+<li>When and how: when you open the hall, add, remove, or report, sent over the network with encryption</li>
+<li>Information and purpose: the items in section 2-1, to show records, to use them in other players' games and to stop faked ones</li>
+<li>Retention: added records as in section 6. Values that verify the app, for the period set by Google</li>
+<li>How to refuse: if you do not open the hall or add to it, nothing is transferred, and the game stays fully playable</li>
+</ul>
 <p>Emails you send us reach us through Gmail, Google's mail service.</p>
 <p>Google's Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) also applies to information Google processes.</p>
 <h3>8. Children</h3>
 <p>The app is not directed at children under 13. Usage statistics are sent only with consent and contain no name or contact details.</p>
-<p>Where the law requires it (such as some US states), each time it opens the app receives from Google Play your age range, whether you have finished the age check, and the status of any parental approval, and uses them only on your device. If you are under 13 or have not finished the age check, usage statistics stay off and the app does not ask about them. The app does not store this information or send it to us or anyone else. For a player under 13, only the setting that usage statistics are not sent stays on the device. Elsewhere, the app does not receive your age range.</p>
+<p>Where the law requires it (such as some US states), each time it opens the app receives from Google Play your age range, whether you have finished the age check, and the status of any parental approval, and uses them only on your device. If you are under 13 or have not finished the age check, usage statistics stay off and the app does not ask about them. If you are under 13, have not finished the age check, or a parent's approval is pending or was refused, the Hall of Fame is not shown either. The app does not store this information or send it to us or anyone else. For a player under 13, only the setting that usage statistics are not sent stays on the device. Elsewhere, the app does not receive your age range.</p>
+<p>Only people aged 14 or older may add runs to the Hall of Fame. Added records do not contain the player's name or contact details.</p>
 <h3>9. Google Play</h3>
 <p>You download the app from Google Play. Information that Google processes when you use Google Play or install the app is covered by Google's Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</p>
 <h3>10. Changes</h3>
@@ -161,10 +203,10 @@ a { color: #0969da; }
 </section>
 <section lang="es">
 <h2 id="español">Español</h2>
-<p>Fecha de entrada en vigor: 2026-12-30</p>
+<p>Fecha de entrada en vigor: 2026-12-31</p>
 <p>Paloma Pixel (desarrollador Sungmin Park, 박성민, "nosotros") crea y gestiona el juego para Android Discípulo de leyendas (Disciple of Legends, título coreano 전설의 제자, nombre de paquete com.discipleoflegends.game, "la aplicación"). Esta política de privacidad explica cómo la aplicación trata su información.</p>
 <h3>1. Información que recopilamos</h3>
-<p>La aplicación no tiene registro, inicio de sesión, anuncios ni compras dentro de la aplicación. La única información que recibimos son las estadísticas de uso, si usted lo acepta (apartado 2), y los correos que usted nos envíe por su cuenta (apartado 4). Todas las funciones del juego están disponibles tanto si acepta como si no.</p>
+<p>La aplicación no tiene registro, inicio de sesión, anuncios ni compras dentro de la aplicación. La única información que recibimos son las estadísticas de uso, si usted lo acepta (apartado 2), los registros de partida y las denuncias que usted envíe al Salón de la fama (apartado 2-1) y los correos que usted nos envíe por su cuenta (apartado 4). Puede jugar toda la partida sin hacer nada de esto.</p>
 <h3>2. Estadísticas de uso (solo si las acepta)</h3>
 <p>La primera vez que abre la aplicación, se le pregunta si desea enviar estadísticas de uso. Si acepta, la aplicación envía lo siguiente a Google Analytics (Google Analytics for Firebase). Solo lo usamos para ajustar la dificultad y el ritmo del juego y para encontrar errores.</p>
 <ul>
@@ -176,8 +218,16 @@ a { color: #0969da; }
 <p>Con la semilla, el número de partida y las acciones podemos volver a reproducir una partida desde el principio, y lo usamos para ajustar la dificultad y encontrar errores.</p>
 <p>Nunca se envían los nombres de los héroes ni el ID de publicidad. La aplicación no usa el permiso del ID de publicidad, y el consentimiento de almacenamiento publicitario y de personalización de anuncios está siempre desactivado. Google indica que Google Analytics no registra ni almacena direcciones IP.</p>
 <p>Puede dejar de enviarlas cuando quiera desactivando "Enviar estadísticas de uso" en "Política de privacidad", en la pantalla de título.</p>
+<h3>2-1. Salón de la fama (solo si usted lo abre o añade algo)</h3>
+<p>El Salón de la fama muestra partidas que otras personas han añadido para compartirlas. Hasta que usted toca "Abrir el salón" o "Aceptar y añadir", esta función no envía nada.</p>
+<ul>
+<li>Al conectarse con el salón: para recibir la lista, o para añadir o quitar un registro, la aplicación se conecta a Cloud Firestore, de Google. Para atender solo a la aplicación auténtica, Firebase App Check y Google Play Integrity tratan valores que verifican la aplicación y el dispositivo, información de la aplicación y el estado de la licencia de Google Play de esta aplicación en las cuentas del dispositivo. La aplicación no envía ningún número que le identifique, y nosotros no recibimos los nombres ni los correos de esas cuentas.</li>
+<li>Al añadir una partida: si tiene 14 años o más, acepta y añade una partida, guardamos el registro de esa partida (la semilla, la configuración de la partida y las acciones elegidas en cada estación), el número de reglas del juego, un nombre formado con las listas de palabras del juego (nunca escrito a mano), la hora en que se añadió y un valor de comprobación para cuando la quite. Nunca se añaden los nombres de su protagonista ni de quien entrenó antes.</li>
+<li>Al denunciar un registro: guardamos solo un valor que señala el registro y la hora, no quién lo denunció.</li>
+</ul>
+<p>Los registros que usted añade son visibles para todas las personas que usan la aplicación. Los usamos solo para mostrarlos en el salón, para que otras personas puedan empezar desde el mismo comienzo o encontrarlos como rivales en el Libro de retos, y para detectar registros falsificados. Si también aceptó las estadísticas de uso, ambos contienen la semilla y las acciones de la misma partida y podrían relacionarse, pero no los relacionamos para averiguar quién es usted.</p>
 <h3>3. Información guardada solo en su dispositivo</h3>
-<p>Para que pueda continuar la partida, la aplicación guarda lo siguiente en su propio almacenamiento dentro de su dispositivo. Aparte de los datos del apartado 2 que se envían si acepta las estadísticas de uso (la configuración y las acciones de la partida, nunca el nombre del héroe) y de lo que usted decida compartir según el apartado 4, esta información no sale de su dispositivo a través de la aplicación y nosotros no podemos ver lo que está guardado en su dispositivo.</p>
+<p>Para que pueda continuar la partida, la aplicación guarda lo siguiente en su propio almacenamiento dentro de su dispositivo. Aparte de los datos del apartado 2 que se envían si acepta las estadísticas de uso (la configuración y las acciones de la partida, nunca el nombre del héroe), de abrir el Salón de la fama, añadir, quitar o denunciar en él según el apartado 2-1, y de lo que usted decida compartir según el apartado 4, esta información no sale de su dispositivo a través de la aplicación y nosotros no podemos ver lo que está guardado en su dispositivo.</p>
 <ul>
 <li>La configuración inicial y el registro de acciones de la partida en curso</li>
 <li>Los resultados y registros de acciones de las partidas terminadas (Registro de guerreros)</li>
@@ -189,10 +239,12 @@ a { color: #0969da; }
 <li>Notas sobre los últimos cinco errores del juego (cuándo, versión de la aplicación, pantalla en la que estaba, cuál fue el error y en qué parte del programa ocurrió), con la configuración inicial y el registro de acciones de la partida en la que ocurrió el último. Se guardan sin nombres de héroes, y las notas de más de 30 días se eliminan la próxima vez que abra la aplicación</li>
 <li>El nombre que usted le da a su héroe</li>
 <li>El nombre y el estandarte que eligió para el dojo</li>
+<li>Valores del Salón de la fama: si lo abrió, si aceptó añadir partidas, el nombre que usa en el salón, las copias de los registros que añadió y el día, un valor aleatorio que sirve para quitarlos, los registros y nombres que ocultó, si se ocultan los títulos de los finales y la última lista recibida</li>
+<li>Códigos que señalan los registros del Salón de la fama que ha vencido en el Libro de retos</li>
 </ul>
 <p>Le recomendamos no usar su nombre real ni otros datos personales como nombre del héroe.</p>
 <h3>4. Información que usted copia o comparte</h3>
-<p>"Copiar código" en la pantalla Registros y "Copiar historial" en la pantalla del final y en el Registro de guerreros copian texto al portapapeles del dispositivo solo cuando usted los toca. El código contiene la partida en curso, el Registro de guerreros, los registros de la Crónica de Héroes, el Álbum de finales, los registros del Libro de retos y de la arena, los niveles de mejora de las cartas de vínculo, los boletos de sorteo y los boletos de mejora usados, incluidos los nombres de los héroes. Usted decide dónde pegar el texto, y la aplicación no lo envía a ningún lugar. Cualquier persona a la que entregue el código podrá ver esos registros. "Guardar en un archivo" guarda el mismo código como un archivo en el lugar que usted elija, e "Importar de un archivo" lee solo el archivo que usted seleccione. La aplicación no mira sus demás archivos.</p>
+<p>"Copiar código" en la pantalla Registros y "Copiar historial" en la pantalla del final y en el Registro de guerreros copian texto al portapapeles del dispositivo solo cuando usted los toca. El código contiene la partida en curso, el Registro de guerreros, los registros de la Crónica de Héroes, el Álbum de finales, los registros del Libro de retos y de la arena, los niveles de mejora de las cartas de vínculo, los boletos de sorteo y los boletos de mejora usados, incluidos los nombres de los héroes. Usted decide dónde pegar el texto, y la aplicación no lo envía a ningún lugar. Cualquier persona a la que entregue el código podrá ver esos registros. "Guardar en un archivo" guarda el mismo código como un archivo en el lugar que usted elija, e "Importar de un archivo" lee solo el archivo que usted seleccione. La aplicación no mira sus demás archivos. "Copiar código del salón", en el Salón de la fama, también copia texto solo cuando usted lo toca. Añadir una partida al Salón de la fama se rige por el apartado 2-1.</p>
 <p>"Copiar informe de errores", en la página que aparece cuando algo falla en el juego y en "Informe de errores" en los ajustes, también copia texto al portapapeles solo cuando usted lo toca. El texto contiene las notas de errores del apartado 3 y la versión de la aplicación, el idioma, el tamaño de la pantalla y el tamaño del texto, sin nombres de héroes. La aplicación nunca lo envía por sí sola; solo lo recibimos si usted lo pega en un correo dirigido a nosotros. En "Informe de errores" en los ajustes puede leerlo antes y borrarlo.</p>
 <p>"Una vida en una página" convierte una partida terminada en una imagen. La imagen se crea en su dispositivo y solo se entrega a la aplicación que usted elija después de tocar "Compartir". La aplicación no nos la envía ni la envía a ningún otro lugar. El nombre del héroe aparece solo si usted lo activa. Si eligió un nombre y un estandarte para el dojo, también aparecen en la imagen. El nombre se forma con palabras que ofrece la aplicación. En el almacenamiento temporal de la aplicación quedan como máximo las dos últimas imágenes compartidas; las anteriores se eliminan la próxima vez que comparta.</p>
 <p>"Enviar comentarios" en los ajustes abre su aplicación de correo con solo nuestra dirección y un asunto que incluye la versión de la aplicación. Si responde al recuadro que le pide su opinión tras un año de juego o en un final, la aplicación abre un correo igual y escribe además en el cuerpo la respuesta de una línea que haya elegido. Usted decide qué escribir y si lo envía; la aplicación no envía nada por usted. Si nos escribe, usamos su dirección y su mensaje solo para responder y mejorar el juego, y los eliminamos si lo pide. "Contárselo a alguien" solo entrega una línea sobre el juego y su dirección en la tienda a la aplicación que usted elija; la aplicación no sabe a quién se lo envía.</p>
@@ -200,10 +252,11 @@ a { color: #0969da; }
 <p>Si activó la copia de seguridad en su dispositivo, Android puede copiar la información guardada por la aplicación en una carpeta privada de su cuenta de Google Drive. Android y Google gestionan esa copia en su cuenta, y no se nos envía. Puede gestionarla en la configuración de copia de seguridad de su dispositivo.</p>
 <h3>6. Conservación y eliminación</h3>
 <p>La información de su dispositivo se conserva hasta que usted la elimine, salvo las notas de errores del apartado 3, que guardan solo las cinco últimas y se eliminan a los 30 días. Al desinstalar la aplicación, o al borrar su almacenamiento desde la pantalla de información de la aplicación en los ajustes de Android, se elimina toda. Las copias de seguridad de su cuenta de Google se gestionan en la configuración de copia de seguridad de esa cuenta.</p>
-<p>Los registros individuales de las estadísticas de uso (datos a nivel de usuario y de evento) se conservan en Google Analytics durante 2 meses y después se eliminan. A partir de entonces solo quedan informes agregados que combinan los registros de muchos usuarios. Las estadísticas no contienen nombres ni datos de contacto, por lo que no podemos identificar las estadísticas de una persona concreta.</p>
+<p>Los registros que usted añade al Salón de la fama están en un servidor y permanecen allí aunque desinstale la aplicación. Los conservamos hasta que usted los quite, o hasta que pongamos fin al salón y borremos sus registros. Al tocar "Quitar" en "Mis partidas", en el Salón de la fama, el registro y cualquier denuncia sobre él se eliminan del servidor en cuanto se pueda conectar con el salón, y el registro desaparece de otros dispositivos la próxima vez que reciban una lista nueva. Si ya no puede quitarlo porque desinstaló la aplicación o cambió de dispositivo, envíenos por correo (apartado 11) el código del salón. Con él comprobamos que el registro es suyo y lo eliminamos. Si no lo tiene, indíquenos el nombre usado en el salón, el final y el día en que lo añadió. Si no podemos confirmar que es suyo, quizá no podamos eliminarlo. Después de quitarlo conservamos solo el código del salón, para que la misma partida no pueda volver a añadirse. No contiene nada sobre cómo jugó.</p>
+<p>Los registros individuales de las estadísticas de uso (datos a nivel de usuario y de evento) se conservan en Google Analytics durante 2 meses y después se eliminan. A partir de entonces solo quedan informes agregados que combinan los registros de muchos usuarios. Las estadísticas no contienen nombres ni datos de contacto, por lo que no podemos identificar las estadísticas de una persona concreta. Si también añadió la misma partida al Salón de la fama, ambas podrían relacionarse según el apartado 2-1.</p>
 <p>Los correos que nos envíe se guardan en nuestro buzón de Gmail. Los conservamos solo mientras hagan falta para responder y mejorar el juego, y los eliminamos si lo pide.</p>
 <h3>7. Terceros, encargados y transferencias internacionales</h3>
-<p>No vendemos su información ni la cedemos a terceros. Encargamos a Google Analytics, de Google LLC, la recopilación y el análisis de las estadísticas de uso, y esta información se transfiere fuera de su país.</p>
+<p>No vendemos su información ni la cedemos a terceros. Los registros que usted añade al Salón de la fama se muestran a otras personas que juegan, como usted elige al añadirlos. Encargamos a Google Analytics, de Google LLC, la recopilación y el análisis de las estadísticas de uso, y esta información se transfiere fuera de su país.</p>
 <ul>
 <li>Destinatario: Google LLC</li>
 <li>Destino: servidores gestionados por Google fuera de su país</li>
@@ -213,11 +266,21 @@ a { color: #0969da; }
 <li>Conservación: según el apartado 6</li>
 <li>Cómo negarse: si no acepta, o desactiva "Enviar estadísticas de uso", no se transfiere nada y el juego sigue siendo completamente jugable</li>
 </ul>
+<p>También encargamos a Google LLC el almacenamiento del Salón de la fama y la verificación de la aplicación.</p>
+<ul>
+<li>Destinatario: Google LLC (Cloud Firestore, Firebase App Check, Google Play Integrity)</li>
+<li>Destino: los registros añadidos y las denuncias se guardan en el centro de datos de Google en Seúl, Corea del Sur. Los valores que verifican la aplicación pueden tratarse en servidores de cualquier país donde Google tenga instalaciones, que puede ser Estados Unidos</li>
+<li>Cuándo y cómo: al abrir el salón, añadir, quitar o denunciar, se envía por la red de forma cifrada</li>
+<li>Información y finalidad: los datos del apartado 2-1, para mostrar registros, usarlos en las partidas de otras personas e impedir los falsificados</li>
+<li>Conservación: los registros añadidos, según el apartado 6. Los valores que verifican la aplicación, durante el plazo que fija Google</li>
+<li>Cómo negarse: si no abre el salón ni añade nada, no se transfiere nada y el juego sigue siendo completamente jugable</li>
+</ul>
 <p>Los correos que nos envíe nos llegan a través de Gmail, el servicio de correo de Google.</p>
 <p>La Política de Privacidad de Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) también se aplica a la información que trata Google.</p>
 <h3>8. Menores</h3>
 <p>La aplicación no está dirigida a menores de 13 años. Las estadísticas de uso solo se envían con consentimiento y no contienen nombres ni datos de contacto.</p>
-<p>Donde la ley lo exige (como en algunos estados de EE. UU.), cada vez que se abre, la aplicación recibe de Google Play su rango de edad, si ha completado la verificación de edad y el estado de la aprobación de sus padres o tutores, y los usa solo en su dispositivo. Si tiene menos de 13 años o no ha completado la verificación, las estadísticas de uso quedan desactivadas y la aplicación no pregunta por ellas. La aplicación no guarda esta información ni nos la envía a nosotros ni a nadie más. Si tiene menos de 13 años, en el dispositivo solo queda el ajuste de no enviar estadísticas de uso. En los demás lugares, la aplicación no recibe su rango de edad.</p>
+<p>Donde la ley lo exige (como en algunos estados de EE. UU.), cada vez que se abre, la aplicación recibe de Google Play su rango de edad, si ha completado la verificación de edad y el estado de la aprobación de sus padres o tutores, y los usa solo en su dispositivo. Si tiene menos de 13 años o no ha completado la verificación, las estadísticas de uso quedan desactivadas y la aplicación no pregunta por ellas. Si tiene menos de 13 años, no ha completado la verificación, o la aprobación de sus padres o tutores está pendiente o fue rechazada, tampoco se muestra el Salón de la fama. La aplicación no guarda esta información ni nos la envía a nosotros ni a nadie más. Si tiene menos de 13 años, en el dispositivo solo queda el ajuste de no enviar estadísticas de uso. En los demás lugares, la aplicación no recibe su rango de edad.</p>
+<p>Solo las personas de 14 años o más pueden añadir partidas al Salón de la fama. Los registros añadidos no contienen el nombre ni los datos de contacto de quien juega.</p>
 <h3>9. Google Play</h3>
 <p>Usted descarga la aplicación desde Google Play. La información que Google trata cuando usted usa Google Play o instala la aplicación se rige por la Política de Privacidad de Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</p>
 <h3>10. Cambios</h3>
